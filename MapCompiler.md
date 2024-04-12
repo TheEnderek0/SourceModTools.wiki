@@ -31,7 +31,11 @@ This is a file that has a current configuration for the compile process. See the
 - Some path vars are assigned automatically, but some you have to define yourself, check below for more information.
 - **You always need to have a slash after the ending bracket >, path vars don't include a bracket by default.** Of course some path vars like `<mapfilename>` are not bound by this rule most of times. 
 - Special flags can also be specified that influence how the path vars are processed. Usage is `<pathvar>{flag}`. This has to be right after the ending bracket >! Current list of `flag`s:
-  - `posix`: Replaces all backward slashes with forward slashes. It also replaces double slashes with one.
+ - `posix`: Replaces all backward slashes with forward slashes. It also replaces double slashes with one.
+- There are also special path vars, currently:
+  - `<map>` - This contains the whole path to the map file, **excluding the filetype!**
+  - `<mapfilename>` - This contains only the map filename, without the extension.
+    - Both `<map>` and `<mapfilename>` are defined after the user specifies the map; you can only use them in the compile blocks (see below).
 
 ## Moddir
 - Specify the name of the root folder that we are working in, most of time it will be the mod's name or `Portal 2 Community Edition`
@@ -62,18 +66,18 @@ This is a file that has a current configuration for the compile process. See the
 }
 ```
 Example block shown above.
-### Reference
-- This sets a path var to be used later.
-- The path var's name is exactly the argument passed to `Reference`
-- Optional
+- **Reference**
+  - This sets a path var to be used later.
+  - The path var's name is exactly the argument passed to `Reference`
+  - Optional
 
-### InPathsVDF
-- Srctools_paths.vdf file syntax looks like: `"name" "path"`, this is the name in that syntax.
-- Optional, if omitted the program will not write this path to the srctools_paths
+- **InPathsVDF**
+  - Srctools_paths.vdf file syntax looks like: `"name" "path"`, this is the name in that syntax.
+  - Optional, if omitted the program will not write this path to the srctools_paths
 
-### AppID
-- Specifies the AppID (from Steam). This is used to get the installation path of that AppID
-- Required
+- **AppID**
+  - Specifies the AppID (from Steam). This is used to get the installation path of that AppID
+  - Required
 
 ## PromptMap
 - Optional
@@ -85,15 +89,15 @@ Example block shown above.
         "Filetype": ".vmf"
     }
 ```
-### SearchIn
-- Specifies the location where the maps should be searched.
+- **SearchIn**
+  - Specifies the location where the maps should be searched.
 
-### Filetype
-- Self explanatory, what filetype to use when searching.
+- **Filetype**
+  - Self explanatory, what filetype to use when searching.
 
-### The path syntax with PromptMap is `<SearchIn>/<user_defined_map>.<Filetype>`
-- These are not real path vars, only shown here for demonstration!
-- `user_defined_map` is the map filename inputed by the user when the program is running.
+- **The path syntax with PromptMap is `<SearchIn>/<user_defined_map>.<Filetype>`**
+  - These are not real path vars, only shown here for demonstration!
+  - `user_defined_map` is the map filename inputed by the user when the program is running.
 ![image](https://github.com/TheEnderek0/SourceModTools/assets/67070613/7262d78d-2797-41d7-ad86-95d08acafd4c)
 
 
@@ -102,4 +106,37 @@ Example block shown above.
 
 ***
 
+# Compile block
 
+## Name
+- Sets a specific name referenced throughout this program. This doesn't affect the called executable or passed arguments in any way, it's entirely internal to this program only.
+- Required
+
+## CWD
+- Path field, sets the current working directory.
+- Also sets `<cwd>` path var that can be used in this block (but limited only to this block!)
+- CWD is not a global, meaning that you have to set it every compile block (does not apply to CopyFile, check below)
+- CWD is required, but only if you are actually calling a program. If `CopyFile` is specified in Call (explained below) it is not required.
+
+## Call
+- Path to the program that will be called.
+- Required always.
+- Can also be `CopyFile`, this basically copies the file from one location to another. Special arguments apply.
+
+### CopyFile arguments:
+- Source: Path field, specifies the location of the file to copy **from**.
+- Destination: Path field, also self-explanatory, specify the destination of the file. You can also change it's name here.
+
+## Arguments: [string list]
+- This is a list of strings, every string should be a separate argument, every argument parameter should also be separate, not in the same string.
+- Every string in this list is processed by ResolvePathVar, meaning that you can use path vars here!
+
+## ChangeMapPath:
+- Specifies the end location of the map file after this process finishes; basically `<map>` will be set to this upon completion.
+- **`<mapfilename>` is especially useful here!**
+- Should be used without the file extension.
+
+## IgnoreLog
+- A boolean value, if set to true the program will not print the program's output to the console.
+- Useful for running the game.
+- Doesn't do anything with CopyFile.
