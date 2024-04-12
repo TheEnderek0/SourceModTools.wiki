@@ -91,7 +91,7 @@ Example block shown above.
 ### Filetype
 - Self explanatory, what filetype to use when searching.
 
-### The path syntax with PromptMap is `<SearchIn>/<user_defined_map>.<Filetype>"
+### The path syntax with PromptMap is `<SearchIn>/<user_defined_map>.<Filetype>`
 - These are not real path vars, only shown here for demonstration!
 - `user_defined_map` is the map filename inputed by the user when the program is running.
 ![image](https://github.com/TheEnderek0/SourceModTools/assets/67070613/7262d78d-2797-41d7-ad86-95d08acafd4c)
