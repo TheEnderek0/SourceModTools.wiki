@@ -25,17 +25,17 @@ For a different usage, or different paths, here's the documentation:
 # compilersettings.json
 This is a file that has a current configuration for the compile process. See the bundled file for reference too!
 
-## `Path <var>s`
-- This program uses the concept of `Path <var>s` heavily. What are those? These are basically very simple variables that you can use when specifying a path, so for example instead of writing `C:\Program Files\Steam\steamapps\common\Portal 2\something` you can write `<Portal2>\something`.
-- Also, both forward `/` and backward `\` slashes work in all fields where you need to specify a path.
-- Some path vars are assigned automatically, but some you have to define yourself, check below for more information.
-- **You always need to have a slash after the ending bracket >, path vars don't include a bracket by default.** Of course some path vars like `<mapfilename>` are not bound by this rule most of times. 
-- Special flags can also be specified that influence how the path vars are processed. Usage is `<pathvar>{flag}`. This has to be right after the ending bracket >! Current list of `flag`s:
- - `posix`: Replaces all backward slashes with forward slashes. It also replaces double slashes with one.
-- There are also special path vars, currently:
-  - `<map>` - This contains the whole path to the map file, **excluding the filetype!**
-  - `<mapfilename>` - This contains only the map filename, without the extension.
-    - Both `<map>` and `<mapfilename>` are defined after the user specifies the map; you can only use them in the compile blocks (see below).
+> ## `Path <var>s`
+> - This program uses the concept of `Path <var>s` heavily. What are those? These are basically very simple variables that you can use when specifying a  path, so for example instead of writing `C:\Program Files\Steam\steamapps\common\Portal 2\something` you can write `<Portal2>\something`.
+> - Also, both forward `/` and backward `\` slashes work in all fields where you need to specify a path.
+> - Some path vars are assigned automatically, but some you have to define yourself, check below for more information.
+> - **You always need to have a slash after the ending bracket >, path vars don't include a bracket by default.** Of course some path vars like `<mapfilename>` are not bound by this rule most of times. 
+> - Special flags can also be specified that influence how the path vars are processed. Usage is `<pathvar>{flag}`. This has to be right after the ending bracket >! Current list of `flag`s:
+>  - `posix`: Replaces all backward slashes with forward slashes. It also replaces double slashes with one.
+> - There are also special path vars, currently:
+>   - `<map>` - This contains the whole path to the map file, **excluding the filetype!**
+>   - `<mapfilename>` - This contains only the map filename, without the extension.
+>     - Both `<map>` and `<mapfilename>` are defined after the user specifies the map; you can only use them in the compile blocks (see below).
 
 ## Moddir
 - Specify the name of the root folder that we are working in, most of time it will be the mod's name or `Portal 2 Community Edition`
