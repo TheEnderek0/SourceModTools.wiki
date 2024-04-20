@@ -25,7 +25,7 @@ For a different usage, or different paths, here's the documentation:
 # compilersettings.json
 This is a file that has a current configuration for the compile process. See the bundled file for reference too!
 
-## Path <var>s
+## `Path <var>s`
 - This program uses the concept of `Path <var>s` heavily. What are those? These are basically very simple variables that you can use when specifying a path, so for example instead of writing `C:\Program Files\Steam\steamapps\common\Portal 2\something` you can write `<Portal2>\something`.
 - Also, both forward `/` and backward `\` slashes work in all fields where you need to specify a path.
 - Some path vars are assigned automatically, but some you have to define yourself, check below for more information.
