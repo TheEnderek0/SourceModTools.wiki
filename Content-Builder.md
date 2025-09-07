@@ -2,37 +2,33 @@
 
 This tool is used to automatically build a certain (user-defined) filestructure of your sourcemod (but also pretty much everything else that could use this).
 
-## Invoke arugments
-### `-pp` or `--progressprint`
-- Prints out every file while exporting.
-- This will impact performance negatively!
+## Usage: Content Builder [-h] [-v] [-y] [-nl] [-dr | -nt] [-wd WD] [-t THREADS] config
 
-### `--filemanifest <path>`
-- Override path to filemanifest.json (with the filename and the extension | this also means you can name it differently.
-- Default value for this is `./filemanifest.json` - relative to the current working directory (where you invoke the program from).
+   
+### positional arguments:  
+- config - Path to the config file used to specify the tree structure. 
 
-### `-l <path>` or `--logfile <path>`
-- Specify a path to a logfile.
-- Every file (path) will be printed out to that file before the actual export.
+### options:  
+- `-h`, `--help` - Show this help message and exit  
+- `-v`, `--verbose` - Specify if the program should print out more information.  
+- `-y`, `--yes` - Skip the confirmation dialog and immediately proceed to copy the files.  
+- `-nl`, `--nolog` - Don't create log files.  
+- `-dr`, `--dryrun` - Perform a dry run - don't actually copy the files, only print out the filestructure.  
+- `-nt`, `--notree` - Skip performing the file tree calculations. Saves memory and time if you are certain the config is correct, as this won't show you the filestructure before exporting. `--yes` automatically sets this to true.  
+- `-wd WD`, `--working_dir WD` - Override the working directory of the program (or set it, if it's not in the config).  
+- `-t THREADS`, `--threads THREADS` - Maximum amount of threads this program can use. Default value is half of available threads.  
 
-### `-s` or `--skipdialog`
-- Skips the export path confirmation dialog just before exporting.
 
-
-## Filemanifest.json
+## Config file (.vdf)
 This is a configuration file for the script. It defines what to export, what to not export, how to export, etc.
 The structure is as follows
 
 `filemanifest.json`
-```json
-{
-    "workingdir": "MyMod",
-    "exportdir": "deploy/Build",
-    "export": [
-        <export_block>,
-        <export_block>,
-        ...
-    ]
+```kv
+"Config name" { // Set by the user, can be custom
+    <base_options> // Base configuration options, see the "
+
+
 }
 ```
 ### `workingdir`
