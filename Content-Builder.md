@@ -21,29 +21,28 @@ This tool is used to automatically build a certain (user-defined) filestructure 
 
 ## Config file (.vdf)
 This is a configuration file for the script. It defines what to export, what to not export, how to export, etc.
+Keys and values are case-insensitive, except for Paths, which are case-sensitive on Linux.
 The structure is as follows
 
 `filemanifest.json`
-```kv
+```keyvalue
 "Config name" { // Set by the user, can be custom
-    <base_options> // Base configuration options, see the "
+    <base_options> // Base configuration options, see the "Base Functionality" page for more info
 
+    "Export Dir" "export_out/"
+
+    "Export" {
+        <export_block> // See down below
+    }
 
 }
 ```
-### `workingdir`
-- This specifies the working directory of the program. 
-- **All of the paths defined in filemanifest will be relative to this location**
-- This is not a full path, rather the program searches every `Path.parents[i]` and check if the `stem` is equal to that name.
-  - Basically speaking it will automatically detect the actual path for the name specified (this ensures compability across different systems)
-  - For example in this case, it could be `C:\Program Files\Steam\steamapps\common\MyMod`
-
-### `exportdir`
+### `Export Dir`
 - Directory where the program will export to.
-- Relative to workingdir of course.
-- Unless skip dialog is specified, a confirmation dialog will appear just before exporting, printing out the full path of export (for safety :] )
+- Relative to the working directory of course.
+- Unless skip dialog is specified, a confirmation dialog will appear just before exporting, printing some of the filestructure to confirm it is what you want.
 
-### `export`
+### `Export`
 - This is a list of `<export_block>`s (explained below).
 - These blocks have an order! Meaning that they will get exported one by one, not all merged together.
   - The order is from top to bottom.
@@ -51,28 +50,20 @@ The structure is as follows
 
 ## <export_block>
 This is the actual block that contains most of the export information. Some paramaters are optional, but to some degree (explained below).
-```json
+```keyvalue
 {
-            "path_relative": "game/",
-            "path": "game/mymod",
-            "export_all": true,
+            "Relative Path" "game/"
+            "Path"          "game/mymod"
+            "Export all"    true
 
-            "blacklist": {
-                "files": [
-                    "blacklistedfile.extension",
-                    "README.md"
-                ],
-                "folders": [
-                    "somefolder"
-                ],
-                "filetypes": [
-                    ".vmx"
-                ]
-            },
-            "whitelist": {
-                "files": [
-                    "README.md"
-                ]
+            "Blacklist" {
+                "file" "blacklisted_file.extension"
+                "file" "README.md"
+                "dir" "somefolder"
+                "regex" "*.vmx"
+            }
+            "Whitelist": {
+                "file" "README.md"
             }
 }
 ```
@@ -91,11 +82,11 @@ MyMod
 
 ### Path
 - This specifies the directory which will be exported.
-- The path itself is relative to workingdir.
+- The path itself is relative to working directory.
 
-### Path_relative
-- This specifies how to relate the `exportdir` to `path`.
-- This path itself is relative to workingdir.
+### Relative Path
+- This specifies how to relate the `export dir` to `path`.
+- This path itself is relative to working directory.
   - Given the example above, after the export the `mymod` folder will be copied over to `Build`, like so:
 ```
 MyMod
@@ -121,7 +112,7 @@ MyMod
     └───other_stuff
         └───portal2_assets
 ```
-  - If `path` is `game/other_stuff` and `path_relative` is `game/other_stuff`
+  - If `path` is `game/other_stuff` and `relative path` is `game/other_stuff`
 ```
 MyMod
 ├───deploy
@@ -134,55 +125,54 @@ MyMod
         └───portal2_assets
 ```
 
-### export_all
+### Export All
 - Makes the program detect ALL of the files in `path` (recursively).
 - Optional (defaults to **True**)
+- Accepted values and their translations (case insensitive):
+    - '0': False,
+    - 'no': False,
+    - 'false': False,
+    - 'n': False,
+    - 'f': False,
+    - '1': True,
+    - 'yes': True,
+    - 'true': True,
+    - 'y': True,
+    - 't': True,
 
-### whitelist
+### Whitelist
 - Specifies files that need to be exported.
-- Has a higher priority than blacklist (the files specified here will be exported even when included in the blacklist).
 - Supports 3 targets (check below).
-- If `export_all` is set to `false` and whitelist is not specified, an error will occur (the program won't know what files to include)
+- If `Export All` is set to `false` and whitelist is not specified, an error will occur (the program won't know what files to include)
 
-### blacklist
+### Blacklist
 - Specifies files that won't be included in the export.
 - Supports 3 targets (check below).
-- Will be overriden by whitelist.
 
 ## Blacklist/Whitelist targets:
-As a tip, check the export block structure above, or the whole [filemanifest.json](https://github.com/TheEnderek0/SourceModTools/blob/main/ContentBuilder/cfg/filemanifest.json) in the repository
+As a tip, check the export block structure above.
 
-### files
-```json
-"files": [
-    "somefile.txt",
-    "somefolder/another.exe",
-    "<filepath>"
-]
+### file
+```keyvalue
+"file" "filepath"
 ```
 - This targets specific files. The path of the file is resolved as: `{workingdir}/{path}/<filepath>`, where:
   - `{workingdir}` is the working directory
   - `{path}` is the `path` parameter specified in this export block
-  - `<filepath>` is the actual path in the `files` target
+  - `<filepath>` is the actual path in the `file` keyvalue
 
 ### folders
-```json
-"folders": [
-    "somefolder",
-    "materials/temp"
-    "<folderpath>"
-]
+```keyvalue
+"dir": "directory"
 ```
 - This targets folders **and the subfolders of this folder**. The path is resolved the same as in the file target explained above.
   - As seen above you can also target folders within folders, given the example above the program will completely omit `temp` and `somefolder`
 
-### filetypes
-```json
-"filetypes": [
-    ".sus",
-    ".temp"
-]
+### regex
+```keyvalue
+"regex" "*.vmx"
+"regex" "something/**/*.jpg"
 ```
-- This targets files with the specified filetypes. It will target **all** of the detected files.
+- This targets files matching the specified regular expression. A simple usage is to target filetypes: `*.filetype`.
 
 If you have any questions about this program, you can always open an issue.
